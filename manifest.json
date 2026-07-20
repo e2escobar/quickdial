@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "QuickDial",
   "version": "1.0.0",
-  "description": "A beautiful, premium speed dial grid of shortcuts with an integrated Google search bar.",
+  "description": "A beautiful, friendly speed dial grid of shortcuts with an integrated Google search bar.",
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },
