@@ -1,0 +1,325 @@
+/* CSS Reset and Font Integration */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --font-primary: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-premium: 0 4px 16px rgba(0, 0, 0, 0.2);
+  --border-glass: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Theme Configuration Variables */
+body.theme-deep-space {
+  --bg-gradient: linear-gradient(135deg, #090d16 0%, #0d0f22 100%);
+  --glass-bg: rgba(17, 24, 39, 0.65);
+  --glass-bg-hover: rgba(31, 41, 55, 0.8);
+  --text-main: #f3f4f6;
+  --text-sub: #9ca3af;
+  --accent-color: #6366f1;
+  --accent-color-rgb: 99, 102, 241;
+}
+
+body.theme-aurora {
+  --bg-gradient: linear-gradient(135deg, #022c22 0%, #0f172a 100%);
+  --glass-bg: rgba(2, 44, 34, 0.7);
+  --glass-bg-hover: rgba(4, 120, 87, 0.4);
+  --text-main: #f0fdf4;
+  --text-sub: #a7f3d0;
+  --accent-color: #10b981;
+  --accent-color-rgb: 16, 185, 129;
+}
+
+body.theme-sunset {
+  --bg-gradient: linear-gradient(135deg, #311105 0%, #1e1b4b 100%);
+  --glass-bg: rgba(30, 10, 10, 0.7);
+  --glass-bg-hover: rgba(76, 5, 25, 0.55);
+  --text-main: #fff1f2;
+  --text-sub: #fecdd3;
+  --accent-color: #f43f5e;
+  --accent-color-rgb: 244, 63, 94;
+}
+
+body.theme-cyberpunk {
+  --bg-gradient: linear-gradient(135deg, #0d001a 0%, #000c1f 100%);
+  --glass-bg: rgba(13, 0, 26, 0.85);
+  --glass-bg-hover: rgba(26, 0, 51, 0.9);
+  --text-main: #fdf2f8;
+  --text-sub: #fbcfe8;
+  --accent-color: #ec4899;
+  --accent-color-rgb: 236, 72, 153;
+}
+
+body.theme-minimal-dark {
+  --bg-gradient: #0c0c0e;
+  --glass-bg: rgba(22, 22, 24, 0.8);
+  --glass-bg-hover: rgba(36, 36, 40, 0.9);
+  --text-main: #f4f4f5;
+  --text-sub: #a1a1aa;
+  --accent-color: #ffffff;
+  --accent-color-rgb: 255, 255, 255;
+  --border-glass: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+body.theme-light-glass {
+  --bg-gradient: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 100%);
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-bg-hover: rgba(255, 255, 255, 0.85);
+  --text-main: #0f172a;
+  --text-sub: #475569;
+  --accent-color: #4f46e5;
+  --accent-color-rgb: 79, 70, 229;
+  --border-glass: 1px solid rgba(15, 23, 42, 0.08);
+  --shadow-premium: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+body.theme-material-light {
+  --bg-gradient: #f8f9fa;
+  --glass-bg: #e9eef6;
+  --glass-bg-hover: #d3e3fd;
+  --text-main: #1f1f1f;
+  --text-sub: #5f6368;
+  --accent-color: #0b57d0;
+  --accent-color-rgb: 11, 87, 208;
+  --border-glass: none;
+  --shadow-premium: 0 1px 2px 0 rgba(60,64,67,0.15);
+}
+
+body.theme-material-dark {
+  --bg-gradient: #1f1f1f;
+  --glass-bg: #2d2f31;
+  --glass-bg-hover: #3c4043;
+  --text-main: #e3e3e3;
+  --text-sub: #9aa0a6;
+  --accent-color: #a8c7fa;
+  --accent-color-rgb: 168, 199, 250;
+  --border-glass: none;
+  --shadow-premium: 0 1px 2px 0 rgba(0,0,0,0.3);
+}
+
+/* Global popup window styling */
+body {
+  width: 320px;
+  max-height: 520px;
+  font-family: var(--font-primary);
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Scrollbar styling */
+body::-webkit-scrollbar {
+  width: 6px;
+}
+body::-webkit-scrollbar-track {
+  background: transparent;
+}
+body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+body.theme-material-light::-webkit-scrollbar-thumb,
+body.theme-light-glass::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.1);
+}
+
+.popup-container {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Header styles */
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: var(--border-glass);
+  padding-bottom: 10px;
+}
+
+body.theme-material-light .popup-header,
+body.theme-material-dark .popup-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+body.theme-material-dark .popup-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.popup-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.dashboard-link {
+  color: var(--text-sub);
+  display: flex;
+  align-items: center;
+  transition: var(--transition-smooth);
+}
+
+.dashboard-link:hover {
+  color: var(--accent-color);
+  transform: scale(1.05);
+}
+
+.dashboard-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+
+
+/* Grid Layout */
+.popup-grid-container {
+  width: 100%;
+}
+
+.popup-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  justify-content: center;
+}
+
+/* Compact Dial Cards */
+.popup-dial-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: var(--border-glass);
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--text-main);
+  box-shadow: var(--shadow-premium);
+  padding: 10px 6px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), 
+              box-shadow 200ms cubic-bezier(0.2, 0, 0, 1), 
+              border-color 200ms cubic-bezier(0.2, 0, 0, 1),
+              background-color 200ms cubic-bezier(0.2, 0, 0, 1);
+  cursor: pointer;
+}
+
+/* Material 3 Hover & Active Overlay Layers for Popup */
+.popup-dial-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--accent-color);
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.2, 0, 0, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.popup-dial-card:hover::before {
+  opacity: 0.08;
+}
+
+.popup-dial-card:active::before {
+  opacity: 0.12;
+}
+
+.popup-dial-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-glass-focus);
+  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.2), 
+              0 2px 4px 0 rgba(0, 0, 0, 0.15);
+  background: var(--glass-bg-hover);
+}
+
+.icon-container {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.05);
+  transition: var(--transition-smooth);
+  position: relative;
+  z-index: 2;
+}
+
+.popup-dial-card:hover .icon-container {
+  transform: scale(1.05);
+}
+
+.dial-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.dial-fallback-badge {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.dial-name {
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-align: center;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.9;
+  position: relative;
+  z-index: 2;
+}
+
+.popup-dial-card:hover .dial-name {
+  opacity: 1;
+  color: var(--accent-color);
+}
+
+/* Material Override Overlays */
+body.theme-material-light .popup-dial-card,
+body.theme-material-dark .popup-dial-card {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 16px !important;
+}
+
+body.theme-material-light .icon-container {
+  background: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1) !important;
+  border-radius: 50% !important;
+}
+
+body.theme-material-dark .icon-container {
+  background: #202124 !important;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.2) !important;
+  border-radius: 50% !important;
+}
+
+
+
+

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickDial - New Tab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body class="theme-deep-space">
+  <!-- Dynamic Background Ambient Glows -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <main class="app-container">
+    <!-- Search Section -->
+    <section class="search-section" id="searchSection">
+      <form id="searchForm" class="search-form">
+        <div class="search-wrapper">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Search Google..." 
+            autocomplete="off"
+            autofocus
+            aria-label="Google Search"
+          >
+          <button type="submit" id="searchSubmitBtn" aria-label="Submit Search" style="display: none;"></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Speed Dial Grid Section -->
+    <section class="grid-section">
+      <div id="dialGrid" class="dial-grid">
+        <!-- Dials dynamically loaded by JS -->
+        <!-- Add button will be appended at the end -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Controls / Settings Button -->
+  <div class="floating-controls">
+    <button id="settingsToggleBtn" class="control-btn" aria-label="Open Settings">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Settings Drawer / Modal -->
+  <div id="settingsDrawer" class="modal-overlay hidden">
+    <div class="settings-card glassmorphic-modal">
+      <div class="modal-header">
+        <h2>Customize QuickDial</h2>
+        <button id="settingsCloseBtn" class="close-btn" aria-label="Close Settings">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-group">
+          <h3>Themes</h3>
+          <div class="theme-grid">
+            <button class="theme-option" data-theme="theme-material-light" style="background: #f8f9fa; border: 1px solid #dadce0;">
+              <span class="theme-label" style="color: #1f1f1f; text-shadow: none;">Material Light</span>
+            </button>
+            <button class="theme-option" data-theme="theme-material-dark" style="background: #2d2f31;">
+              <span class="theme-label">Material Dark</span>
+            </button>
+            <button class="theme-option" data-theme="theme-deep-space" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);">
+              <span class="theme-label">Deep Space</span>
+            </button>
+            <button class="theme-option" data-theme="theme-aurora" style="background: linear-gradient(135deg, #022c22 0%, #064e3b 100%);">
+              <span class="theme-label">Aurora</span>
+            </button>
+            <button class="theme-option" data-theme="theme-sunset" style="background: linear-gradient(135deg, #451a03 0%, #701a75 100%);">
+              <span class="theme-label">Sunset Glow</span>
+            </button>
+            <button class="theme-option" data-theme="theme-cyberpunk" style="background: linear-gradient(135deg, #180029 0%, #001633 100%);">
+              <span class="theme-label">Cyberpunk</span>
+            </button>
+            <button class="theme-option" data-theme="theme-minimal-dark" style="background: linear-gradient(135deg, #121212 0%, #1c1c1c 100%);">
+              <span class="theme-label">Minimal Dark</span>
+            </button>
+            <button class="theme-option" data-theme="theme-light-glass" style="background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);">
+              <span class="theme-label">Light Glass</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3ePreferences</h3>
+          <label class="toggle-control">
+            <input type="checkbox" id="toggleSearchShow" checked>
+            <span class="control-label">Show Google Search Bar</span>
+          </label>
+        </div>
+
+        <div class="settings-group">
+          <h3>Backup & Restore</h3>
+          <div class="backup-actions">
+            <button id="exportConfigBtn" class="action-btn secondary-btn">Export Dials (JSON)</button>
+            <button id="importConfigBtn" class="action-btn secondary-btn">Import Dials</button>
+            <input type="file" id="importConfigInput" accept=".json" style="display: none;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Dial Modal -->
+  <div id="dialModal" class="modal-overlay hidden">
+    <div class="dial-modal-card glassmorphic-modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add Shortcut</h2>
+        <button id="dialModalCloseBtn" class="close-btn" aria-label="Close Modal">&times;</button>
+      </div>
+      <form id="dialForm">
+        <input type="hidden" id="editDialIndex" value="">
+        <div class="form-group">
+          <label for="dialName">Shortcut Name</label>
+          <input type="text" id="dialName" placeholder="e.g., GitHub" required autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="dialUrl">URL</label>
+          <input type="url" id="dialUrl" placeholder="e.g., https://github.com" required autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="dialIconUrl">Icon URL (Optional)</label>
+          <input type="url" id="dialIconUrl" placeholder="e.g., https://example.com/logo.svg" autocomplete="off">
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="dialDeleteBtn" class="action-btn danger-btn hidden">Delete</button>
+          <div class="right-actions">
+            <button type="button" id="dialCancelBtn" class="action-btn secondary-btn">Cancel</button>
+            <button type="submit" id="dialSaveBtn" class="action-btn primary-btn">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="newtab.js"></script>
+</body>
+</html>
